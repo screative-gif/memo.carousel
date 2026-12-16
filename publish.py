@@ -5,7 +5,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 
 def api(route,**params):
-    base='https://graph.instagram.com/'+os.environ['IG_VERSION']+'/'
+    base='https://graph.facebook.com/'+os.environ['IG_VERSION']+'/'
     body=urlencode(params).encode() if params else None
     req=Request(base+route,body,{'Authorization':'Bearer '+os.environ['IG_TOKEN']})
     try:
@@ -13,6 +13,16 @@ def api(route,**params):
             return json.load(response)
     except HTTPError as e:
         raise SystemExit(f'Meta HTTP {e.code}, cek izin dan status konten.')
+
+TARGET='17841445364641877'
+
+def verify_account():
+    if not os.getenv('IG_TOKEN') or not re.fullmatch(r'v[0-9]+[.]0',os.getenv('IG_VERSION','')):
+        raise SystemExit('Konfigurasi IG_TOKEN dan IG_VERSION diperlukan')
+    profile=api(TARGET+'?fields=id,username')
+    if str(profile.get('id'))!=TARGET or profile.get('username','').lower()!='memorisdotid':
+        raise SystemExit('Identitas Memoris tidak cocok. Publikasi ditahan.')
+    return TARGET
 
 def ready(key):
     for _ in range(30):
@@ -36,11 +46,7 @@ def run(path,live):
         or any(urlsplit(u).scheme!='https' or not urlsplit(u).hostname or urlsplit(u).hostname=='example.org' for u in urls)):
         raise SystemExit('Paket tidak valid')
     if not live: return 'Simulasi lokal lulus'
-    if not os.getenv('IG_TOKEN') or not re.fullmatch(r'v[0-9]+[.]0',os.getenv('IG_VERSION','')):
-        raise SystemExit('Konfigurasi IG_TOKEN dan IG_VERSION diperlukan')
-    me=api('me?fields=user_id,username')
-    if me['username'].lower()!='memorisdotid': raise SystemExit('Akun berbeda')
-    uid=str(me['user_id'])
+    uid=verify_account()
     receipt=Path(__file__).resolve().parent/(digest+'.receipt')
     if receipt.exists(): raise SystemExit('Periksa bukti publikasi sebelumnya')
     ids=[ready(api(uid+'/media',image_url=u,is_carousel_item='true')['id']) for u in urls]

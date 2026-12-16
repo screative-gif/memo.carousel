@@ -8,3 +8,5 @@ Gunakan Python 3 dan curl di environment yang menyediakan DISCORD_BOT_TOKEN.
 
 ## Produksi
 Panduan Canva di FLOW.md menggunakan konektor terpisah. Instagram perlu IG_VERSION, IG_TOKEN, tautan media HTTPS dan QA final. Draf lokal tidak siap terbit. Jangan simpan kredensial atau riwayat pesan di git.
+
+Dari root repo jalankan python3 check_instagram.py dengan IG_TOKEN Facebook dan IG_VERSION=v27.0 untuk memeriksa identitas dan kuota lewat GET saja. Hasil ini belum membuktikan publikasi berhasil.
