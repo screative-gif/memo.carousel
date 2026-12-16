@@ -32,14 +32,30 @@ def upload_slide(path):
     key = 'memoris/final/' + hashlib.sha256(raw).hexdigest()
     return verified(client(), raw, key)
 
+def jpeg_identity(data):
+    with Image.open(BytesIO(data)) as im:
+        if im.format != 'JPEG' or im.size != (1080, 1350) or im.mode != 'RGB':
+            raise ValueError('Perlu JPEG RGB 1080x1350')
+        im.load()
+        return (im.getexif().get(274, 1), im.info.get('icc_profile'), im.tobytes())
+
 def verified(api, raw, key):
+    original = jpeg_identity(raw)
     result = api.upload(raw, public_id=key, overwrite=False, resource_type='image')
     url = result['secure_url']
     if result['public_id'] != key or not url.startswith('https://res.cloudinary.com/'):
         raise ValueError('URL atau ID salah')
     with urlopen(url, timeout=30) as response:
-        if response.read(len(raw)+1) != raw:
-            raise ValueError('File berubah')
+        limit = 8 * 1024 * 1024
+        delivered = response.read(limit + 1)
+    if len(delivered) > limit or not delivered.endswith(b'\xff\xd9'):
+        raise ValueError('JPEG terlalu besar atau tidak lengkap')
+    if delivered != raw:
+        if result.get('etag') != hashlib.md5(raw, usedforsecurity=False).hexdigest():
+            raise ValueError('Checksum upload tidak cocok')
+        if jpeg_identity(delivered) != original:
+            raise ValueError('Piksel, orientasi atau profil warna berubah')
+        print('Byte berbeda. Checksum upload cocok dan tampilan JPEG identik.')
     return url
 
 def probe():
