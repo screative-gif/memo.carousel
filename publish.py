@@ -1,0 +1,58 @@
+import argparse, hashlib, json, os, re, time
+from pathlib import Path
+from urllib.parse import urlencode,urlsplit
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+
+def api(route,**params):
+    base='https://graph.instagram.com/'+os.environ['IG_VERSION']+'/'
+    body=urlencode(params).encode() if params else None
+    req=Request(base+route,body,{'Authorization':'Bearer '+os.environ['IG_TOKEN']})
+    try:
+        with urlopen(req,timeout=60) as response:
+            return json.load(response)
+    except HTTPError as e:
+        raise SystemExit(f'Meta HTTP {e.code}, cek izin dan status konten.')
+
+def ready(key):
+    for _ in range(30):
+        state=api(key+'?fields=status_code')['status_code']
+        if state=='FINISHED': return key
+        if state!='IN_PROGRESS': raise SystemExit(state)
+        time.sleep(10)
+    raise SystemExit('Waktu tunggu habis')
+
+def run(path,live):
+    raw=path.read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    qa=path.with_name('qa.sha256')
+    if not qa.exists() or qa.read_text().split()[:1]!=[digest]:
+        raise SystemExit('QA belum lulus atau paket berubah')
+    post=json.loads(raw)
+    urls=post['images']
+    caption=post['caption']
+    if (post['account']!='memorisdotid' or not caption.strip() or len(caption)>2200
+        or not 2<=len(urls)<=10 or len(set(urls))!=len(urls)
+        or any(urlsplit(u).scheme!='https' or not urlsplit(u).hostname or urlsplit(u).hostname=='example.org' for u in urls)):
+        raise SystemExit('Paket tidak valid')
+    if not live: return 'Simulasi lokal lulus'
+    if not os.getenv('IG_TOKEN') or not re.fullmatch(r'v[0-9]+[.]0',os.getenv('IG_VERSION','')):
+        raise SystemExit('Konfigurasi IG_TOKEN dan IG_VERSION diperlukan')
+    me=api('me?fields=user_id,username')
+    if me['username'].lower()!='memorisdotid': raise SystemExit('Akun berbeda')
+    uid=str(me['user_id'])
+    receipt=Path(__file__).resolve().parent/(digest+'.receipt')
+    if receipt.exists(): raise SystemExit('Periksa bukti publikasi sebelumnya')
+    ids=[ready(api(uid+'/media',image_url=u,is_carousel_item='true')['id']) for u in urls]
+    parent=ready(api(uid+'/media',media_type='CAROUSEL',children=','.join(ids),caption=caption)['id'])
+    with receipt.open('x') as f: f.write('PENDING '+parent+'\n')
+    result=api(uid+'/media_publish',creation_id=parent)['id']
+    with receipt.open('a') as f: f.write('PUBLISHED '+result+'\n')
+    return result
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('path',type=Path)
+    parser.add_argument('--live',action='store_true')
+    args=parser.parse_args()
+    print(run(args.path,args.live))
