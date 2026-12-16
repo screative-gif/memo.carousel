@@ -12,7 +12,13 @@ def api(route,**params):
         with urlopen(req,timeout=60) as response:
             return json.load(response)
     except HTTPError as e:
-        raise SystemExit(f'Meta HTTP {e.code}, cek izin dan status konten.')
+        try:
+            error=json.loads(e.read(65536))['error']
+            details=' '.join(f'{k}={error[k]}' for k in ('code','error_subcode')
+                             if type(error.get(k)) is int)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            details=''
+        raise SystemExit(f'Meta HTTP {e.code} {details}'.strip()) from None
 
 TARGET='17841445364641877'
 
