@@ -39,6 +39,7 @@ def ready(key):
     raise SystemExit('Waktu tunggu habis')
 
 def run(path,live):
+    if 'simulasi-01' in path.resolve().parts and live: raise SystemExit('Simulasi tidak boleh tayang')
     raw=path.read_bytes()
     digest=hashlib.sha256(raw).hexdigest()
     qa=path.with_name('qa.sha256')

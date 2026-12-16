@@ -67,6 +67,8 @@ def main(cmd,folder):
         topics=json.loads((d/'topics.json').read_text())
         select(topics,[0]*10)
         body='Pilih topik lewat reaction sampai 11.00 WIB.\n'+'\n'.join(f"{k} {t['title']} ({t['weight']}/100)" for k,t in zip(KEYS,topics))
+        if d.name=='simulasi-01':
+            body='🧪 SIMULASI MEMORIS · Tidak akan tayang di Instagram.\nPilih topik favorit lewat reaction. Voting ditutup saat rekap manual. Angka dalam kurung = skor editorial.\n'+body.split('\n',1)[1]
         if cmd=='ballot':
             mid=send(cmd,body)
             for k in KEYS:api(base+'/'+mid+'/reactions/'+quote(k) + '/@me','PUT')
@@ -80,10 +82,12 @@ def main(cmd,folder):
         return result
     if cmd in ('review','final'):
         link=(d/'canva.txt').read_text().strip()
-        assert re.fullmatch(r'https://(?:www\.)?canva\.com/design/\S+',link)
+        assert re.fullmatch(r'https://(?:www\.)?canva\.com/(?:design/\S+|d/[A-Za-z0-9_-]+)',link)
         files=sorted(d.glob('[0-9][0-9].jpg'))
         assert 2<=len(files)<=10
         title='Review sampai 14.00 WIB. ✅ setuju · ✏️ revisi + reply detail · 🛑 tahan' if cmd=='review' else 'Versi final'
+        if 'simulasi-01' in d.parts:
+            title='🧪 SIMULASI MEMORIS · Tanpa publikasi Instagram · '+title.replace(' sampai 14.00 WIB','')
         return send(cmd,title+'\n'+link+'\n\n'+(d/'caption.txt').read_text(),files)
     if cmd=='feedback':
         m=read('review')
