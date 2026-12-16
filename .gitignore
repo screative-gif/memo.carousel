@@ -5,3 +5,7 @@ __pycache__/
 runs/
 *.sha256
 node_modules/
+
+/runs/
+*.receipt
+__pycache__/
