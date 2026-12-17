@@ -18,16 +18,10 @@ Gunakan gambar HP kosong dari pemilik sebagai dasar jika tersedia. Lihat cta-pro
 
 Tata pesan seperti WhatsApp iOS. Pesan pengguna hijau muda di kanan dengan jam kecil dan dua centang. Balasan Memoris putih di kiri dengan jam kecil. Gunakan teks hitam, sudut membulat dan ekor gelembung. Kolom tulis kosong tetap di dasar layar dengan ikon tambah, stiker, kamera dan mikrofon. Jangan tumpuk pesan, jam, ikon atau maskot. Persingkat percakapan jika sulit dibaca pada pratinjau lebar 360 px.
 
-Sesuaikan objek, tindakan dan waktu dengan isi slide sebelumnya. Pilih pola respons yang sesuai fitur dari sumber produk atau contoh pemilik. Jangan salin data pribadi, kode pengingat, nama pengguna atau percakapan yang tidak relevan. Jangan menyiratkan transaksi nyata. Untuk pengingat sekali, contoh adaptasi dari tangkapan layar pemilik berikut bisa dipakai.
+Mulai gelembung pertama tepat di bawah header kontak dengan jarak tipis. Susun balasan langsung di bawah pesan pengguna. Sisakan ruang kosong di bawah percakapan sampai kolom tulis. Jangan pusatkan chat secara vertikal atau menambahkan pesan pengisi.
+
+Gunakan pola fitur di atas hanya sebagai acuan fungsi. Tulis balasan singkat dan natural dalam teks biasa sesuai konteks. Hindari judul konfirmasi, daftar, kode, ikon status, cetak tebal dan petunjuk edit otomatis. Jaga konsistensi waktu dan objek. Jangan menyalin data pribadi atau menyiratkan tindakan sungguhan. Simpan naskah chat terpisah.
 
 Pengguna — Ingetin aku jam 14.00 buat cek ongkir di baris 8 proposal.
 
-Memoris.id
-✅ Pengingat berhasil dibuat!
-
-📌 Cek ongkir di baris 8 proposal
-📅 Hari ini pukul 14.00
-
-Balas pesan ini: hapus atau edit [waktu baru]
-
-Tampilkan pengulangan hanya bila diminta dalam chat. Untuk tugas atau acara, ikuti pola fitur terkait di atas. Simpan naskah chat terpisah agar bisa dikoreksi tanpa mengubah bingkai.
+Memoris.id — Siap, nanti jam 14.00 aku ingetin kamu cek ongkirnya, ya.
