@@ -29,8 +29,8 @@ Jangan tutup caption dengan ajakan menyimpan slide atau instruksi mengganti isia
 Header wajib memakai label memoris.id tanpa www. Variasikan gaya tiap carousel. Gunakan blok teks judul sesuai konteks, aksen Playfair Display Italic seperlunya dan variasikan ukuran maskot dari close-up besar hingga pendamping kecil. Setiap slide yang memakai sumber wajib mencantumkannya di footer kecil yang terbaca.
 Di semua slide, pakai bahasa santai seperti teman yang lagi cerita. Bila ada rujukan riset, tulis nama peneliti, tahun, judul singkat penelitian dalam satu baris kecil di footer. QA periksa keterbacaan dan pastikan baris tidak terpotong.
 
-QA wajib menolak copy redundan. Baca seluruh slide dan caption berurutan, tandai pengulangan kata pengisi seperti “lho”, pembuka, penutup dan gagasan tanpa fungsi baru. Periksa JPEG final satu per satu di ukuran penuh dan pratinjau HP. Tolak ilustrasi yang terpotong tepi kanvas, termasuk baling-baling, tangan, sepatu maskot dan bingkai HP di CTA. Pose mengintip boleh bertumpuk selama ekspresi dan chat jelas. Sisakan margin aman di empat sisi. Setelah revisi, cek ulang sebelum meluluskan.
-QA wajib memeriksa tampilan WhatsApp pada hasil ekspor CTA. Ikuti bagian HP dan WhatsApp untuk CTA di referensi/chat.md. Kolom tulis kosong dan ikon WhatsApp iOS tetap di dasar layar HP, berapa pun jumlah pesan. Tolak jika kolom mengikuti gelembung terakhir, menutupi chat atau keluar dari bingkai.
+QA wajib menolak copy redundan. Baca seluruh slide dan caption berurutan, tandai pengulangan kata pengisi seperti “lho”, pembuka, penutup dan gagasan tanpa fungsi baru. Periksa JPEG final satu per satu di ukuran penuh dan pratinjau HP. Tolak ilustrasi yang terpotong tepi kanvas, termasuk baling-baling, tangan, sepatu maskot dan bingkai HP di CTA kecuali potongan bawah yang disengaja sesuai skill memoris-cta. Pose mengintip boleh bertumpuk selama ekspresi dan chat jelas. Sisakan margin aman di empat sisi. Setelah revisi, cek ulang sebelum meluluskan.
+QA wajib memeriksa tampilan WhatsApp pada hasil ekspor CTA. Ikuti bagian HP dan WhatsApp untuk CTA di referensi/chat.md. Pada mode HP utuh, kolom tulis kosong dan ikon WhatsApp iOS tetap di dasar layar HP, berapa pun jumlah pesan. Tolak jika kolom mengikuti gelembung terakhir, menutupi chat atau keluar dari bingkai.
 
 ## Akting maskot per adegan
 
@@ -42,3 +42,5 @@ Gunakan gambar maskot di referensi/ untuk menjaga identitas karakter. Pertahanka
 4. Jika hasil melenceng dari karakter atau aksinya sulit dipahami, perbaiki prompt dan buat ulang. Jika alat atau aset acuan tidak tersedia, catat kendala dan tahan review. Jangan diam-diam menempel pose lama.
 
 Contoh khusus cerita proposal yang terpotong rapat. Di sampul, badan maskot sudah menghadap laptop rapat, tetapi matanya melirik lembar biaya sambil menahan pensil di udara, satu alis terangkat ragu. Di penutup, bahunya rileks, tersenyum lega sambil menutup map proposal dan menoleh ke layar rapat. Jaga agar mockup WhatsApp tetap terbaca. Tentukan adegan baru untuk cerita lain.
+
+Sorotan judul pada sampul memakai persegi panjang bersudut siku-siku tanpa radius. Kapsul domain tetap membulat. Ikuti skill memoris-cta untuk mode HP parsial dan avatar.
