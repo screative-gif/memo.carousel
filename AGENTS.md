@@ -16,3 +16,6 @@ Designer dan QA wajib mengikuti bagian Akting maskot per adegan di profil.md. De
 
 ## Skill CTA Memoris
 Untuk setiap produksi, revisi dan QA carousel, Copywriter, Designer dan QA wajib membaca dan menerapkan .agents/skills/memoris-cta/SKILL.md sesuai perannya, termasuk bila pengguna tidak menyebut nama skill.
+
+## Sampul carousel
+Copywriter, Designer dan QA wajib menerapkan .agents/skills/memoris-cover/SKILL.md saat memproduksi, merevisi atau memeriksa sampul. Pilih komposisi sesuai hook. Ilustrasi satu adegan penuh boleh mencapai tepi kanvas.
