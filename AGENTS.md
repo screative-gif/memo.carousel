@@ -13,3 +13,6 @@ Sesudah impor, periksa pratinjau Canva setiap halaman pada ukuran baca dan tampi
 
 ## Ilustrasi maskot
 Designer dan QA wajib mengikuti bagian Akting maskot per adegan di profil.md. Designer menyerahkan maskot.md dan ilustrasi baru bersama desain. QA memeriksa akting karakter sebelum review Discord, termasuk saat revisi. Jika gagal, kembalikan ke designer dan periksa ulang ekspor serta pratinjau Canva.
+
+## Skill CTA Memoris
+Untuk setiap produksi, revisi dan QA carousel, Copywriter, Designer dan QA wajib membaca dan menerapkan .agents/skills/memoris-cta/SKILL.md sesuai perannya, termasuk bila pengguna tidak menyebut nama skill.
