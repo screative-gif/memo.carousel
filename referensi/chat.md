@@ -18,7 +18,7 @@ Gunakan gambar HP kosong dari pemilik sebagai dasar jika tersedia. Lihat cta-pro
 
 Tata pesan seperti WhatsApp iOS. Pesan pengguna hijau muda di kanan dengan jam kecil dan dua centang. Balasan Memoris putih di kiri dengan jam kecil. Gunakan teks hitam, sudut membulat dan ekor gelembung. Kolom tulis kosong tetap di dasar layar dengan ikon tambah, stiker, kamera dan mikrofon. Jangan tumpuk pesan, jam, ikon atau maskot. Persingkat percakapan jika sulit dibaca pada pratinjau lebar 360 px.
 
-Mulai gelembung pertama tepat di bawah header kontak dengan jarak tipis. Susun balasan langsung di bawah pesan pengguna. Sisakan ruang kosong di bawah percakapan sampai kolom tulis. Jangan pusatkan chat secara vertikal atau menambahkan pesan pengisi.
+Mulai gelembung pertama di bawah header kontak dengan jarak sekitar satu hingga satu setengah baris pesan. Gunakan ukuran teks chat yang ringkas seperti cta-proposal.png dan pastikan tetap terbaca pada pratinjau 360 px. Susun balasan langsung di bawah pesan pengguna. Sisakan ruang kosong di bawah percakapan sampai kolom tulis. Jangan pusatkan chat secara vertikal atau menambahkan pesan pengisi.
 
 Gunakan pola fitur di atas hanya sebagai acuan fungsi. Tulis balasan singkat dan natural dalam teks biasa sesuai konteks. Hindari judul konfirmasi, daftar, kode, ikon status, cetak tebal dan petunjuk edit otomatis. Jaga konsistensi waktu dan objek. Jangan menyalin data pribadi atau menyiratkan tindakan sungguhan. Simpan naskah chat terpisah.
 
