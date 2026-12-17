@@ -22,7 +22,13 @@ Pilih satu tindakan yang menyelesaikan masalah di slide sebelumnya. Tulis ajakan
 - Mulai sekitar 1–1,5 tinggi baris di bawah header. Sisakan sekitar 0,75 tinggi baris antarpesan. Biarkan ruang kosong di bawah percakapan. Jangan pusatkan percakapan secara vertikal.
 - Jika ada maskot, ikuti bagian Akting maskot per adegan di profil. Jaga agar chat dan ajakan tetap terbaca.
 
+## Identitas setiap maskot
+
+Designer menerapkan seluruh ciri karakter di profil.md pada setiap maskot, termasuk presenter dan figuran di latar. Sebutkan topi biru berhuruf M putih, pinggiran ungu dan baling-baling biru untuk masing-masing tokoh dalam prompt. Kacamata boleh ditambahkan tanpa menggantikan topi. Logo dan avatar resmi tetap asli.
+
 ## QA
+
+Hitung dan periksa setiap maskot satu per satu, termasuk yang kecil di latar. Tolak adegan jika satu maskot saja kehilangan topi, huruf M, pinggiran ungu, baling-baling atau ciri wajib lain. Catat posisi tokoh yang gagal di qa.md dan cek ulang setelah revisi.
 
 Cocokkan kedua gaya teks di sumber dan periksa visual JPEG 1080 × 1350 pada ukuran penuh serta lebar 360 px. Bandingkan dengan pratinjau Canva dan contoh visual. Periksa isi, waktu, ukuran huruf yang sama, centang, jarak, arah bubble, bingkai dan kolom input. Catat temuan di qa.md. Kembalikan kegagalan ke pemiliknya lalu periksa ulang sebelum review Discord.
 

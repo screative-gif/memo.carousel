@@ -34,6 +34,10 @@ QA wajib memeriksa tampilan WhatsApp pada hasil ekspor CTA. Ikuti bagian HP dan 
 
 ## Akting maskot per adegan
 
+Di semua slide, setiap maskot wajib memenuhi seluruh ciri visual Memoris, termasuk presenter, rekan, figuran kecil dan karakter latar. Masing-masing memakai topi biru dengan huruf M putih, pinggiran ungu dan baling-baling biru yang terlihat utuh. Kacamata dan aksesori lain boleh ditambahkan selama ciri wajib tetap terlihat. Aturan ini berlaku untuk karakter ilustrasi. Pertahankan logo resmi dan avatar logo apa adanya.
+
+Designer mencantumkan ciri wajib untuk setiap tokoh dalam prompt. QA mencatat jumlah dan hasil pemeriksaan tiap maskot per slide di qa.md. Bila satu saja tidak sesuai, kembalikan adegan untuk diperbaiki sebelum review. Contoh gagal pada adegan rapat adalah peserta bertopi lengkap tetapi presenter berkacamata tanpa topi.
+
 Gunakan gambar maskot di referensi/ untuk menjaga identitas karakter. Pertahankan bentuk bohlam, proporsi, warna, mata, topi M, baling-baling, sarung tangan, ulir dan gaya render 3D sesuai panduan visual. Buat pose dan ekspresi baru untuk tiap kemunculan berdasarkan kejadian di naskah. Logo resmi dan tekstur kertas tetap memakai aset sumber.
 
 1. Sebelum menyusun layout, baca naskah utuh. Untuk setiap kemunculan tulis di maskot.md dalam folder kampanye apa yang sedang terjadi, apa yang dirasakan maskot, ke mana matanya melihat, bagaimana tubuh dan tangannya bergerak serta properti yang diperlukan. Pilih slide yang terbantu oleh akting maskot. Minimal satu per carousel.

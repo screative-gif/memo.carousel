@@ -23,6 +23,12 @@ Pertimbangkan adegan penuh bila lokasi, tindakan atau hubungan antar tokoh memba
 3. Pasang logo resmi dan memoris.id sesuai profil. Buat judul Poppins Bold, dialog dan tulisan papan sebagai lapisan teks Canva yang bisa diedit. Jika memakai sorotan judul, gunakan sudut siku-siku. Sesuaikan komposisi bila ruang sempit.
 4. Jaga margin aman 80 px untuk header, teks dan fokus utama. Latar dan properti sekunder boleh melewati tepi dengan sengaja. Lindungi wajah, baling-baling, gestur dan objek kunci.
 
+## Identitas setiap maskot
+
+Designer menerapkan seluruh ciri karakter di profil.md pada setiap maskot, termasuk presenter dan figuran di latar. Sebutkan topi biru berhuruf M putih, pinggiran ungu dan baling-baling biru untuk masing-masing tokoh dalam prompt. Kacamata boleh ditambahkan tanpa menggantikan topi. Logo dan avatar resmi tetap asli.
+
 ## QA
+
+Hitung dan periksa setiap maskot satu per satu, termasuk yang kecil di latar. Tolak adegan jika satu maskot saja kehilangan topi, huruf M, pinggiran ungu, baling-baling atau ciri wajib lain. Catat posisi tokoh yang gagal di qa.md dan cek ulang setelah revisi.
 
 Periksa JPEG dan pratinjau Canva berdampingan pada lebar 360 px serta tampilan feed. Pastikan hook terbaca sesuai urutan, kontras teks minimal 4,5:1 pada latar sebenarnya, dan aksi terlihat tanpa tertutup judul. Terima latar yang memenuhi kanvas. Tolak detail ramai di belakang huruf, karakter terpotong tepi tanpa sengaja atau teks yang menyatu permanen dengan gambar. Catat hasil di qa.md.
