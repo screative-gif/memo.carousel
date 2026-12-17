@@ -4,6 +4,8 @@ import os
 import re
 import secrets
 import sys
+import ssl
+from urllib.request import getproxies, proxy_bypass
 from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
@@ -11,6 +13,12 @@ from PIL import Image
 
 def client():
     import cloudinary
+    proxy = getproxies().get('https')
+    if proxy and not proxy_bypass('api.cloudinary.com'):
+        cloudinary.config(api_proxy=proxy)
+        ca = ssl.get_default_verify_paths().cafile
+        if ca:
+            cloudinary.CERT_KWARGS['ca_certs'] = ca
     import cloudinary.uploader
     cfg = {}
     for field in ('cloud_name', 'api_key', 'api_secret'):
@@ -29,7 +37,7 @@ def upload_slide(path):
         if im.format != 'JPEG' or im.size != (1080,1350):
             raise ValueError('JPEG 1080x1350 diperlukan')
         im.load()
-    key = 'memoris/final/' + hashlib.sha256(raw).hexdigest()
+    key = 'memoris/final/' + hashlib.sha256(raw).hexdigest() + '.jpg'
     return verified(client(), raw, key)
 
 def jpeg_identity(data):
@@ -40,8 +48,8 @@ def jpeg_identity(data):
         return (im.getexif().get(274, 1), im.info.get('icc_profile'), im.tobytes())
 
 def verified(api, raw, key):
-    original = jpeg_identity(raw)
-    result = api.upload(raw, public_id=key, overwrite=False, resource_type='image')
+    jpeg_identity(raw)
+    result = api.upload(raw, public_id=key, overwrite=False, resource_type='raw')
     url = result['secure_url']
     if result['public_id'] != key or not url.startswith('https://res.cloudinary.com/'):
         raise ValueError('URL atau ID salah')
@@ -51,22 +59,18 @@ def verified(api, raw, key):
     if len(delivered) > limit or not delivered.endswith(b'\xff\xd9'):
         raise ValueError('JPEG terlalu besar atau tidak lengkap')
     if delivered != raw:
-        if result.get('etag') != hashlib.md5(raw, usedforsecurity=False).hexdigest():
-            raise ValueError('Checksum upload tidak cocok')
-        if jpeg_identity(delivered) != original:
-            raise ValueError('Piksel, orientasi atau profil warna berubah')
-        print('Byte berbeda. Checksum upload cocok dan tampilan JPEG identik.')
+        raise ValueError('Berkas JPEG hasil unduhan berbeda dari sumber')
     return url
 
 def probe():
     api = client()
-    key = 'memoris/probe/' + secrets.token_hex(16)
+    key = 'memoris/probe/' + secrets.token_hex(16) + '.jpg'
     buf = BytesIO()
     Image.new('RGB',(1080,1350),'#AA42F9').save(buf,'JPEG')
     try:
         verified(api,buf.getvalue(),key)
     finally:
-        if api.destroy(key,invalidate=True)['result'] not in ('ok','not found'):
+        if api.destroy(key,resource_type='raw',invalidate=True)['result'] not in ('ok','not found'):
             raise RuntimeError('Cleanup')
     print('Upload, verifikasi HTTPS dan penghapusan berhasil')
 
