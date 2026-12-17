@@ -30,7 +30,7 @@ Header wajib memakai label memoris.id tanpa www. Variasikan gaya tiap carousel. 
 Di semua slide, pakai bahasa santai seperti teman yang lagi cerita. Bila ada rujukan riset, tulis nama peneliti, tahun, judul singkat penelitian dalam satu baris kecil di footer. QA periksa keterbacaan dan pastikan baris tidak terpotong.
 
 QA wajib menolak copy redundan. Baca seluruh slide dan caption berurutan, tandai pengulangan kata pengisi seperti “lho”, pembuka, penutup dan gagasan tanpa fungsi baru. Periksa JPEG final satu per satu di ukuran penuh dan pratinjau HP. Tolak ilustrasi yang terpotong tepi kanvas, termasuk baling-baling, tangan, sepatu maskot dan bingkai HP di CTA. Pose mengintip boleh bertumpuk selama ekspresi dan chat jelas. Sisakan margin aman di empat sisi. Setelah revisi, cek ulang sebelum meluluskan.
-QA wajib memeriksa tampilan WhatsApp pada hasil ekspor CTA. Kolom Ketik pesan harus tetap di dasar layar HP tepat di atas indikator navigasi, berapa pun jumlah pesan. Tolak jika kolom mengikuti gelembung terakhir, menutupi chat atau keluar dari bingkai.
+QA wajib memeriksa tampilan WhatsApp pada hasil ekspor CTA. Ikuti bagian HP dan WhatsApp untuk CTA di referensi/chat.md. Kolom tulis kosong dan ikon WhatsApp iOS tetap di dasar layar HP, berapa pun jumlah pesan. Tolak jika kolom mengikuti gelembung terakhir, menutupi chat atau keluar dari bingkai.
 
 ## Akting maskot per adegan
 
